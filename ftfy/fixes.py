@@ -75,20 +75,7 @@ def _unescape_fixup(match: Match[str]) -> str:
     Replace one matched HTML entity with the character it represents,
     if possible.
     """
-    text = match.group(0)
-    if text in HTML_ENTITIES:
-        return HTML_ENTITIES[text]
-    elif text.startswith("&#"):
-        unescaped: str = html.unescape(text)
-
-        # If html.unescape only decoded part of the string, that's not what
-        # we want. The semicolon should be consumed.
-        if ";" in unescaped:
-            return text
-        else:
-            return unescaped
-    else:
-        return text
+    pass
 
 
 def unescape_html(text: str) -> str:
@@ -162,7 +149,7 @@ def uncurl_quotes(text: str) -> str:
         >>> print(uncurl_quotes('\u201chere\u2019s a test\u201d'))
         "here's a test"
     """
-    return SINGLE_QUOTE_RE.sub("'", DOUBLE_QUOTE_RE.sub('"', text))
+    pass
 
 
 def fix_latin_ligatures(text: str) -> str:
@@ -180,7 +167,7 @@ def fix_latin_ligatures(text: str) -> str:
         >>> print(fix_latin_ligatures("ﬂuﬃeﬆ"))
         fluffiest
     """
-    return text.translate(LIGATURES)
+    pass
 
 
 def fix_character_width(text: str) -> str:
@@ -200,7 +187,7 @@ def fix_character_width(text: str) -> str:
         >>> print(fix_character_width("Ｕﾀｰﾝ"))   # this means "U-turn"
         Uターン
     """
-    return text.translate(WIDTH_MAP)
+    pass
 
 
 def fix_line_breaks(text: str) -> str:
@@ -246,13 +233,7 @@ def fix_line_breaks(text: str) -> str:
         >>> eprint(fix_line_breaks("What is this \x85 I don't even"))
         What is this \n I don't even
     """
-    return (
-        text.replace("\r\n", "\n")
-        .replace("\r", "\n")
-        .replace("\u2028", "\n")
-        .replace("\u2029", "\n")
-        .replace("\u0085", "\n")
-    )
+    pass
 
 
 SURROGATE_RE = re.compile("[\ud800-\udfff]")
@@ -266,9 +247,7 @@ def convert_surrogate_pair(match: Match[str]) -> str:
     This implements the formula described at:
     http://en.wikipedia.org/wiki/Universal_Character_Set_characters#Surrogates
     """
-    pair = match.group(0)
-    codept = 0x10000 + (ord(pair[0]) - 0xD800) * 0x400 + (ord(pair[1]) - 0xDC00)
-    return chr(codept)
+    pass
 
 
 def fix_surrogates(text: str) -> str:
@@ -335,7 +314,7 @@ def remove_bom(text: str) -> str:
     >>> print(remove_bom(chr(0xfeff) + "Where do you want to go today?"))
     Where do you want to go today?
     """
-    return text.lstrip(chr(0xFEFF))
+    pass
 
 
 # Define a regex to match valid escape sequences in Python string literals.
@@ -382,12 +361,7 @@ def decode_escapes(text: str) -> str:
     valid escape sequences are made of ASCII characters, and this allows
     "unicode-escape" to work correctly.
     """
-
-    def decode_match(match: Match[str]) -> str:
-        "Given a regex match, decode the escape sequence it contains."
-        return codecs.decode(match.group(0), "unicode-escape")
-
-    return ESCAPE_SEQUENCE_RE.sub(decode_match, text)
+    pass
 
 
 # This regex implements an exception to restore_byte_a0, so we can decode the
@@ -434,7 +408,7 @@ def restore_byte_a0(byts: bytes) -> bytes:
 
     def replacement(match: Match[bytes]) -> bytes:
         "The function to apply when this regex matches."
-        return match.group(0).replace(b"\x20", b"\xa0")
+        pass
 
     return ALTERED_UTF8_RE.sub(replacement, byts)
 
@@ -486,20 +460,10 @@ def decode_inconsistent_utf8(text: str) -> str:
     This is used as a transcoder within `fix_encoding`.
     """
 
-    def fix_embedded_mojibake(match: Match[str]) -> str:
-        substr = match.group(0)
-
-        # Require the match to be shorter, so that this doesn't recurse infinitely
-        if len(substr) < len(text) and is_bad(substr):
-            return ftfy.fix_encoding(substr)
-        else:
-            return substr
 
     return UTF8_DETECTOR_RE.sub(fix_embedded_mojibake, text)
 
 
-def _c1_fixer(match: Match[str]) -> str:
-    return match.group(0).encode("latin-1").decode("sloppy-windows-1252")
 
 
 def fix_c1_controls(text: str) -> str:

@@ -393,11 +393,7 @@ def sequence_weirdness(text: str) -> int:
     attempt at compatibility with external code that calls the heuristic
     directly, we redirect to our new heuristic, :func:`badness`.
     """
-    warnings.warn(
-        "`sequence_weirdness()` is an old heuristic, and the current "
-        "closest equivalent is `ftfy.badness.badness()`"
-    )
-    return badness(text)
+    pass
 
 
 def badness(text: str) -> int:
@@ -406,7 +402,7 @@ def badness(text: str) -> int:
     character sequences. A badness greater than 0 indicates that some of it
     seems to be mojibake.
     """
-    return len(BADNESS_RE.findall(text))
+    pass
 
 
 def is_bad(text: str) -> bool:

@@ -782,16 +782,4 @@ def explain_unicode(text: str) -> None:
         U+2501  ━       [So] BOX DRAWINGS HEAVY HORIZONTAL
         U+253B  ┻       [So] BOX DRAWINGS HEAVY UP AND HORIZONTAL
     """
-    for char in text:
-        if char.isprintable():
-            display = char
-        else:
-            display = char.encode("unicode-escape").decode("ascii")
-        print(
-            "U+{code:04X}  {display} [{category}] {name}".format(
-                display=display_ljust(display, 7),
-                code=ord(char),
-                category=unicodedata.category(char),
-                name=unicodedata.name(char, "<unknown>"),
-            )
-        )
+    pass

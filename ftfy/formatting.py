@@ -129,16 +129,7 @@ def display_rjust(text: str, width: int, fillchar: str = " ") -> str:
     ▒▒▒▒▒▒▒(╯°□°)╯︵ ┻━┻
     ▒▒▒▒▒▒▒▒ちゃぶ台返し
     """
-    if character_width(fillchar) != 1:
-        msg = "The padding character must have display width 1"
-        raise ValueError(msg)
-
-    text_width = monospaced_width(text)
-    if text_width == -1:
-        return text
-
-    padding = max(0, width - text_width)
-    return fillchar * padding + text
+    pass
 
 
 def display_center(text: str, width: int, fillchar: str = " ") -> str:
@@ -155,15 +146,4 @@ def display_center(text: str, width: int, fillchar: str = " ") -> str:
     ▒▒▒(╯°□°)╯︵ ┻━┻▒▒▒▒
     ▒▒▒▒ちゃぶ台返し▒▒▒▒
     """
-    if character_width(fillchar) != 1:
-        msg = "The padding character must have display width 1"
-        raise ValueError(msg)
-
-    text_width = monospaced_width(text)
-    if text_width == -1:
-        return text
-
-    padding = max(0, width - text_width)
-    left_padding = padding // 2
-    right_padding = padding - left_padding
-    return fillchar * left_padding + text + fillchar * right_padding
+    pass
